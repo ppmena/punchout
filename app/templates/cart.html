@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito OCI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-800 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Resumen del Carrito</h1>
+            <a href="/catalog" class="bg-blue-700 px-4 py-2 rounded hover:bg-blue-600 transition">
+                ← Volver al Catálogo
+            </a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto py-8 px-4">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 max-w-4xl mx-auto">
+            {% if items %}
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b text-gray-400 text-sm uppercase">
+                        <th class="py-4 px-2">Producto</th>
+                        <th class="py-4 px-2 text-center">Cantidad</th>
+                        <th class="py-4 px-2 text-right">Precio</th>
+                        <th class="py-4 px-2 text-right">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="border-b hover:bg-gray-50 transition">
+                        <td class="py-4 px-2">
+                            <div class="font-bold text-gray-800">{{ item.title }}</div>
+                            <div class="text-xs text-gray-500">Ref: {{ item.ordernumber }}</div>
+                        </td>
+                        <td class="py-4 px-2 text-center">
+                            {{ item.quantity }} {{ item.unit }}
+                        </td>
+                        <td class="py-4 px-2 text-right font-medium">
+                            {{ "%.2f"|format(item.price) }} {{ item.currency }}
+                        </td>
+                        <td class="py-4 px-2 text-right font-bold text-blue-700">
+                            {{ "%.2f"|format(item.price * item.quantity) }} {{ item.currency }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="mt-8 flex flex-col items-end">
+                <div class="text-xl font-bold text-gray-900 mb-6">
+                    Total: <span class="text-blue-800 ml-2">{{ "%.2f"|format(total) }} {{ currency }}</span>
+                </div>
+
+                <form action="/checkout" method="POST">
+                    <button type="submit" class="bg-green-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-green-700 shadow-lg transform hover:scale-105 transition">
+                        Finalizar Compra (Retorno SAP/OCI)
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            <div class="text-center py-12">
+                <div class="text-6xl mb-4">🛒</div>
+                <p class="text-gray-500 text-lg">Tu carrito está vacío.</p>
+                <a href="/catalog" class="inline-block mt-6 text-blue-600 font-bold hover:underline">Ir a comprar</a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

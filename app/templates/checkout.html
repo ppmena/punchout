@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Transfiriendo a su sistema de compras...</title>
+</head>
+<body onload="document.getElementById('oci_form').submit();">
+    <div style="text-align: center; margin-top: 100px; font-family: sans-serif;">
+        <h2>Transfiriendo artículos a su sistema de gestión (Punchout OCI)...</h2>
+        <p>Por favor espere un momento. Si no es redirigido automáticamente, haga clic en el botón de abajo.</p>
+
+        <form id="oci_form" action="{{ hook_url }}" method="POST">
+            {% for key, value in oci_fields.items() %}
+            <input type="hidden" name="{{ key }}" value="{{ value }}">
+            {% endfor %}
+            <button type="submit">Continuar manualmente</button>
+        </form>
+    </div>
+</body>
+</html>

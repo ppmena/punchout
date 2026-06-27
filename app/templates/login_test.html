@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Punchout Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white p-8 rounded shadow-md w-96">
+        <h1 class="text-2xl font-bold mb-6 text-center">Simulador Portal SAP (OCI)</h1>
+        <form action="/punchout/login" method="POST">
+            <div class="mb-4">
+                <label class="block text-gray-700">USERNAME</label>
+                <input type="text" name="USERNAME" value="cliente1" class="w-full px-3 py-2 border rounded">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700">PASSWORD</label>
+                <input type="password" name="PASSWORD" value="password123" class="w-full px-3 py-2 border rounded">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700">HOOK_URL</label>
+                <input type="text" name="HOOK_URL" value="https://webhook.site/test" class="w-full px-3 py-2 border rounded">
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Hacer Punchout</button>
+        </form>
+    </div>
+</body>
+</html>
